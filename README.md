@@ -1,5 +1,7 @@
 # Clorofila · Cuidado de plantas
 
+**Demo en línea:** https://valentindg2506.github.io/Clorofila/ · [Wireframes](https://valentindg2506.github.io/Clorofila/docs/wireframes.html)
+
 Aplicación web para organizar el riego y los cuidados de las plantas de casa. Dice qué plantas toca regar hoy, guarda la colección con sus necesidades y lleva un diario de cuidados. Se maneja con ratón, con teclado o **con la voz** («riega la monstera», «¿qué toca regar hoy?»).
 
 Es el proyecto de la **Unidad 4 de Desarrollo de Interfaces (2.º DAM): diseño de interfaces gráficas**. Está pensada para demostrar en la práctica usabilidad (ISO 9241), accesibilidad (WCAG 2.2 AA), medición de la experiencia de usuario, prototipado, estructura, aspecto, elementos interactivos y secuencia de control.
