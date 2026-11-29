@@ -1,0 +1,79 @@
+/* Tokens de diseño: nombres reutilizables que mantienen la consistencia entre pantallas.
+   Los colores son los del tema claro como respaldo; js/nucleo/preferencias.js los
+   sustituye por los del tema elegido, siempre después de validar su contraste. */
+
+:root {
+  /* Color · neutros */
+  --color-fondo: #F4F7F3;
+  --color-superficie: #FFFFFF;
+  --color-superficie-alt: #E9EFE8;
+  --color-texto: #17211B;
+  --color-texto-suave: #47544B;
+  --color-borde: #6E7C72;
+  /* Color · principal */
+  --color-primario: #1B6B3A;
+  --color-primario-hover: #145530;
+  --color-sobre-primario: #FFFFFF;
+  --color-primario-suave: #DCEFE2;
+  /* Color · semánticos */
+  --color-exito: #1A6B34;
+  --color-exito-fondo: #E3F4E8;
+  --color-aviso: #7A4F00;
+  --color-aviso-fondo: #FFF1CC;
+  --color-error: #B0221A;
+  --color-error-fondo: #FCE9E7;
+  --color-info: #0B57A4;
+  --color-info-fondo: #E5F0FB;
+  /* Color · foco de dos tonos y deshabilitado */
+  --color-foco-interior: #FFFFFF;
+  --color-foco-exterior: #111111;
+  --color-deshabilitado-fondo: #E3E6EA;
+  --color-deshabilitado-texto: #5A5F66;
+  --color-deshabilitado-borde: #C9CED8;
+
+  /* Tipografía */
+  --fuente: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fuente-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --texto-xs: 0.8125rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-subtitulo: 1.25rem;
+  --texto-titulo: 1.75rem;
+  --texto-display: 2.25rem;
+  --interlineado: 1.5;
+
+  /* Espaciado (la vista compacta solo cambia estos valores) */
+  --espacio-xs: 0.25rem;
+  --espacio-sm: 0.5rem;
+  --espacio-md: 1rem;
+  --espacio-lg: 1.5rem;
+  --espacio-xl: 2rem;
+  --espacio-2xl: 3rem;
+
+  /* Forma y profundidad */
+  --radio-sm: 6px;
+  --radio-md: 10px;
+  --radio-lg: 16px;
+  --radio-redondo: 999px;
+  --sombra-1: 0 1px 2px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.06);
+  --sombra-2: 0 10px 30px rgb(0 0 0 / 0.18);
+
+  /* Interacción */
+  --area-tactil: 44px;
+  --duracion: 160ms;
+
+  /* Disposición */
+  --ancho-contenido: 72rem;
+  --ancho-navegacion: 14rem;
+  --ancho-ayuda: 19rem;
+  --alto-nav-inferior: 0px;
+}
+
+[data-densidad="compacta"] {
+  --espacio-sm: 0.375rem;
+  --espacio-md: 0.75rem;
+  --espacio-lg: 1rem;
+  --espacio-xl: 1.25rem;
+  --espacio-2xl: 2rem;
+}

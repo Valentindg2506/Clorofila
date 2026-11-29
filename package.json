@@ -1,0 +1,14 @@
+{
+  "name": "clorofila",
+  "version": "1.0.0",
+  "description": "Clorofila: cuidado de plantas. Proyecto de la Unidad 4 de Desarrollo de Interfaces (2.º DAM).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8090",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2"
+  }
+}

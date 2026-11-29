@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clorofila · Wireframes (baja fidelidad)</title>
+  <style>
+    /* Wireframe: escala de grises, cajas y etiquetas funcionales. Sin paleta ni tipografía final. */
+    :root { --l: #444; --f: #f2f2f2; --m: #d9d9d9; --t: #222; font-family: system-ui, sans-serif; color: var(--t); }
+    body { margin: 0 auto; max-width: 72rem; padding: 2rem 1rem 4rem; background: #fff; line-height: 1.45; }
+    h1 { margin: 0 0 .25rem; } h2 { margin: 3rem 0 .5rem; border-top: 2px solid var(--l); padding-top: 1rem; }
+    p.nota { margin: .25rem 0 1rem; color: #444; max-width: 60rem; }
+    .pantalla { border: 2px solid var(--l); background: #fff; font-size: .8rem; }
+    .fila { display: flex; gap: .5rem; align-items: center; padding: .4rem .6rem; border-bottom: 1px solid var(--l); flex-wrap: wrap; }
+    .caja { border: 1.5px solid var(--l); background: var(--f); padding: .35rem .5rem; border-radius: 3px; }
+    .caja.os { background: var(--m); font-weight: 700; }
+    .caja.ph { border-style: dashed; background: #fff; color: #555; }
+    .x { flex: 1; }
+    .cuerpo { display: grid; grid-template-columns: 9rem 1fr; min-height: 20rem; }
+    .lat { border-right: 1px solid var(--l); padding: .6rem; display: flex; flex-direction: column; gap: .4rem; }
+    .cont { padding: .8rem; display: flex; flex-direction: column; gap: .6rem; }
+    .rej { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .tarjeta { border: 1.5px solid var(--l); padding: .5rem; display: flex; flex-direction: column; gap: .3rem; min-height: 7rem; }
+    .linea { height: .55rem; background: var(--m); border-radius: 2px; }
+    .linea.c { width: 55%; } .linea.m { width: 75%; }
+    .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .grande { font-size: 1.4rem; font-weight: 700; }
+    .movil { width: 18rem; }
+    .movil .cuerpo { grid-template-columns: 1fr; }
+    .anot { counter-increment: a; position: relative; }
+    .anot::after { content: counter(a); position: absolute; top: -.6rem; right: -.6rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #000; color: #fff; font-size: .7rem; display: grid; place-items: center; }
+    .lado { display: grid; grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr); gap: 1.5rem; align-items: start; }
+    ol.notas { margin: 0; padding-left: 1.2rem; font-size: .9rem; } ol.notas li + li { margin-top: .4rem; }
+    .error { border: 2px dashed #000; padding: .4rem; }
+    @media (max-width: 50rem) { .lado { grid-template-columns: 1fr; } .rej { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Clorofila · Wireframes</h1>
+  <p class="nota">Baja fidelidad: qué aparece, con qué jerarquía y dónde está cada control. Cajas grises y etiquetas funcionales, sin color ni tipografía final. Las acciones ya llevan su nombre real («Regar», «Añadir planta»), no «Continuar». La alta fidelidad (paleta, tipografía, iconos y estados) está en la <a href="../index.html#/estilos">guía de estilos de la aplicación</a>.</p>
+
+  <h2>1 · Estructura común y vista «Hoy»</h2>
+  <div class="lado">
+    <div class="pantalla" role="img" aria-label="Wireframe de la vista Hoy en escritorio">
+      <div class="fila"><span class="caja os">[Logo] Clorofila</span><span class="caja anot">Archivo · Edición · Ver · Plantas · Ayuda</span></div>
+      <div class="fila anot"><span class="caja os">+ Nueva planta</span><span class="caja">Buscar</span><span class="caja">Regar</span><span class="caja">Editar</span><span class="caja">Deshacer</span><span class="x"></span><span class="caja ph">Seleccionada: …</span></div>
+      <div class="cuerpo">
+        <div class="lat anot"><span class="caja os">Hoy (4)</span><span class="caja">Mis plantas</span><span class="caja">Diario</span><span class="caja">Informe</span></div>
+        <div class="cont">
+          <div class="caja os">H1 · Hoy + fecha</div>
+          <div class="tres anot"><span class="caja"><span class="grande">4</span><br>por regar</span><span class="caja"><span class="grande">2</span><br>con retraso</span><span class="caja"><span class="grande">5</span><br>al día</span></div>
+          <div class="fila" style="border:0;padding:0"><b>Toca regar</b><span class="x"></span><span class="caja">Regar las 4</span></div>
+          <div class="fila caja anot"><span class="x">Nombre · ubicación · frecuencia</span><span class="caja ph">[estado: icono + texto]</span><span class="caja os">Regar</span></div>
+          <div class="fila caja"><span class="x">Nombre · ubicación · frecuencia</span><span class="caja ph">[estado]</span><span class="caja os">Regar</span></div>
+          <b>Próximos 7 días</b>
+          <div class="caja"><div class="linea m"></div><div class="linea c" style="margin-top:.3rem"></div></div>
+        </div>
+      </div>
+    </div>
+    <ol class="notas">
+      <li><b>Barra de menús</b> con el orden convencional (Archivo, Edición, Ver, el menú propio y Ayuda) para cambiar de módulo y llegar a todas las funciones.</li>
+      <li><b>Barra de herramientas</b>: los comandos frecuentes siempre a la vista, con el atajo de teclado visible. Si un comando no se puede usar, sale desactivado y explica por qué; no se oculta.</li>
+      <li><b>Navegación principal por tareas</b> (Hoy, Mis plantas, Diario, Informe), no por tablas de la base de datos.</li>
+      <li>Resumen del estado del sistema en tres cifras.</li>
+      <li>La <b>tarea principal a un clic</b>. El estado del riego nunca se indica solo con el color.</li>
+    </ol>
+  </div>
+
+  <h2>2 · Mis plantas</h2>
+  <div class="lado">
+    <div class="pantalla" role="img" aria-label="Wireframe de la vista Mis plantas">
+      <div class="fila"><span class="caja os">[Logo]</span><span class="caja">Menús</span></div>
+      <div class="cuerpo">
+        <div class="lat"><span class="caja">Hoy</span><span class="caja os">Mis plantas</span><span class="caja">Diario</span><span class="caja">Informe</span></div>
+        <div class="cont">
+          <div class="fila" style="border:0;padding:0"><span class="caja os">H1 · Mis plantas</span><span class="x"></span><span class="caja os">+ Nueva planta</span></div>
+          <div class="caja anot"><div class="fila" style="border:0"><span class="caja ph x">Buscar…</span><span class="caja">Categoría ▾</span><span class="caja">Ubicación ▾</span><span class="caja">Ordenar ▾</span></div><div class="fila" style="border:0">☐ Solo las que toca regar <span class="x"></span><span class="caja">Limpiar filtros</span></div></div>
+          <span>Mostrando 3 de 9 plantas</span>
+          <div class="rej">
+            <div class="tarjeta anot"><div class="fila" style="border:0;padding:0"><b class="x">[Nombre ✓]</b><span class="caja">⋮</span></div><div class="linea c"></div><span class="caja ph">[estado riego]</span><div class="linea m"></div><div class="fila" style="border:0;padding:0"><span class="caja os">Regar</span><span class="caja">Editar</span></div></div>
+            <div class="tarjeta"><div class="linea m"></div><div class="linea c"></div><div class="linea"></div></div>
+            <div class="tarjeta"><div class="linea m"></div><div class="linea c"></div><div class="linea"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ol class="notas" start="6">
+      <li><b>Los filtros cambian la vista, no la pantalla.</b> Un contador indica cuántas plantas se ven.</li>
+      <li>Al pulsar el nombre, la planta queda <b>seleccionada</b> (la barra de herramientas actúa sobre ella). El botón ⋮ abre las <b>acciones contextuales</b>, que también tienen otra vía de acceso.</li>
+    </ol>
+  </div>
+
+  <h2>3 · Formulario de planta</h2>
+  <div class="lado">
+    <div class="pantalla" role="img" aria-label="Wireframe del formulario de alta">
+      <div class="cont">
+        <span>Mis plantas › Nueva planta</span>
+        <div class="caja os">H1 · Nueva planta</div>
+        <div class="error anot">⚠ Resumen de errores · enlaces a cada campo</div>
+        <div class="caja"><b>1. Qué planta es</b><br>[Nombre *] [Especie] [Categoría * ▾]</div>
+        <div class="caja anot"><b>2. Dónde vive</b><br>( ) Interior ( ) Terraza ( ) Jardín · Luz: sombra ——●—— sol</div>
+        <div class="caja anot"><b>3. Riego</b><br>Regar cada [__] días · Conseguida el [fecha] · Último riego [fecha] [Hoy]</div>
+        <div class="caja"><b>4. Otros cuidados</b><br>☐ Abonar ☐ Pulverizar ☐ Girar · [Notas 0/280]</div>
+        <div class="fila caja anot"><span class="caja">Eliminar…</span><span class="x">[mensaje de estado]</span><span class="caja">Cancelar</span><span class="caja os">Añadir planta · Ctrl+S</span></div>
+      </div>
+    </div>
+    <ol class="notas" start="8">
+      <li>El resumen de errores aparece al intentar guardar y recibe el foco. Cada error se explica también junto a su campo.</li>
+      <li>El control depende de las opciones: botones de opción para 3 opciones excluyentes y un control deslizante para un valor aproximado.</li>
+      <li>Prevención de errores: la frecuencia solo admite números, las fechas no pueden ser futuras y un botón «Hoy» ahorra escribir.</li>
+      <li>Barra de acciones fija. La acción principal va al final y la destructiva, separada. El estado («Guardando…», «Guardada ✓», «Reintentar») se muestra en la misma barra.</li>
+    </ol>
+  </div>
+
+  <h2>4 · Móvil</h2>
+  <div class="lado">
+    <div class="pantalla movil" role="img" aria-label="Wireframe de Mis plantas en móvil">
+      <div class="fila"><span class="caja os">[Logo]</span><span class="x"></span><span class="caja anot">⋮</span></div>
+      <div class="fila"><span class="caja os">+ Nueva</span><span class="caja">Buscar</span><span class="caja">Regar</span></div>
+      <div class="cont">
+        <div class="caja os">H1</div>
+        <div class="caja">Filtros apilados</div>
+        <div class="tarjeta"><div class="linea m"></div><div class="linea c"></div></div>
+        <div class="tarjeta"><div class="linea m"></div><div class="linea c"></div></div>
+      </div>
+      <div class="fila anot" style="border-top:1px solid var(--l);border-bottom:0"><span class="caja x">Hoy</span><span class="caja x os">Plantas</span><span class="caja x">Diario</span><span class="caja x">Informe</span></div>
+    </div>
+    <ol class="notas" start="12">
+      <li>En móvil no hay barra de menús: la barra superior muestra 2 o 3 acciones y el resto va al menú ⋮.</li>
+      <li>Barra inferior con 4 destinos de primer nivel, dentro del rango recomendado de 3 a 5.</li>
+    </ol>
+  </div>
+</body>
+</html>
