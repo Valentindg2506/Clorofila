@@ -30,8 +30,8 @@ Son 36 pruebas unitarias (`node --test`, sin dependencias) de la lógica pura: c
 
 | Pantalla | Para qué sirve |
 |---|---|
-| **Hoy** | Las plantas que toca regar, empezando por las que llevan más retraso; un botón «Regar» en cada una y los riegos de los próximos 7 días. |
-| **Mis plantas** | La colección en tarjetas, con buscador y filtros. Se selecciona una planta para actuar sobre ella; tiene menú contextual. |
+| **Hoy** | Portada editorial de invernadero, ronda de cuidados y ficha botánica viva. Arrastra la regadera sobre la planta o pulsa el botón accesible; la estimación de hidratación se calcula con el último riego y su frecuencia. Gira el ejemplar, simula la luz del rincón y pulsa un día de la agenda para ver sus cuidados. |
+| **Mis plantas** | Herbario visual en tarjetas ilustradas, con buscador y filtros. Se selecciona una planta para actuar sobre ella; tiene menú contextual. |
 | **Nueva planta / Editar** | Formulario por secciones con validación en tiempo real y protección de cambios sin guardar. |
 | **Diario** | Tabla con cada riego, abonado y alta, filtrable por planta y por actividad. |
 | **Informe** | Métricas de usabilidad, cuestionario de satisfacción, auditoría de contraste y editor de temas. |
@@ -116,7 +116,7 @@ Los criterios WCAG 2.2 concretos que se verifican:
 ### 3 · Wireframes y mockups
 
 - **Wireframes** en [`docs/wireframes.html`](docs/wireframes.html): baja fidelidad en grises con anotaciones numeradas. Hay cuatro: estructura común y Hoy, Mis plantas, formulario y móvil.
-- **Mockup de alta fidelidad**: la **Guía de estilos** (`#/estilos`). Muestra la paleta con sus ratios, la escala tipográfica, los iconos, los 8 estados de un botón, los 4 estados de un campo, la tabla de selección de controles y la escala de espaciado. Se pinta con el tema activo, así que sirve de mockup de los tres temas.
+- **Mockup de alta fidelidad**: la **Guía de estilos** (`#/estilos`). Muestra la paleta con sus ratios, la escala tipográfica, los iconos, los 8 estados de un botón, los 4 estados de un campo, la tabla de selección de controles y la escala de espaciado. Se pinta con el tema activo, así que sirve de mockup de los tres temas. La portada Hoy utiliza fotografía botánica propia, riego por arrastre con alternativa de botón, simulador de luz, medidor de hidratación y agenda seleccionable de siete días.
 - **Diseño adaptable**: puntos de corte en `rem` (crecen con el tamaño del texto) y unidades relativas. En móvil la barra de menús se sustituye por un menú ⋮, aparece una barra inferior y los filtros se apilan.
 
 ### 4 · Estructura: navegación, diálogos, atajos y menús
@@ -154,8 +154,8 @@ Los criterios WCAG 2.2 concretos que se verifican:
 ### 5 · Aspecto: color, tipografía, iconos y distribución
 
 - **Tokens de diseño** (`css/tokens.css`): `--color-primario`, `--color-error`, `--texto-titulo`, `--espacio-md`… La vista compacta solo cambia los tokens de espaciado.
-- **Paleta con intención**: un color principal, cuatro semánticos (éxito, aviso, error, información) y los neutros. El estado deshabilitado tiene colores propios en vez de opacidad, porque la opacidad baja el contraste.
-- **Tipografía**: Atkinson Hyperlegible, creada para la baja visión, con tamaños en `rem`. Los textos son cortos y los títulos describen lo que hay debajo.
+- **Paleta con intención**: tierra cálida para las superficies, verde de hoja para las acciones, amarillo solar para los cuidados y cuatro colores semánticos (éxito, aviso, error, información). El estado deshabilitado tiene colores propios en vez de opacidad, porque la opacidad baja el contraste.
+- **Tipografía**: Atkinson Hyperlegible, creada para la baja visión, con tamaños en `rem`; una serif de sistema aporta contraste editorial a los titulares de Hoy y las fichas del herbario. Los textos son cortos y los títulos describen lo que hay debajo.
 - **Iconos** de un único estilo (trazo de 24 px y grosor 2), siempre acompañados de su etiqueta. El único botón que solo tiene icono (⋮) lleva un nombre accesible: «Más acciones para «Monstera»».
 - **Distribución**:
   - El formulario está dividido en 4 secciones numeradas.
@@ -193,6 +193,9 @@ Los criterios WCAG 2.2 concretos que se verifican:
 
 ```
 index.html              estructura y regiones (landmarks)
+assets/
+  invernadero-editorial.png fotografía original para la portada Hoy
+  monstera-interactiva.png ilustración transparente para la ficha viva
 css/
   tokens.css            tokens de diseño
   base.css              tipografía, foco de dos tonos y utilidades de accesibilidad

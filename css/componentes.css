@@ -418,6 +418,32 @@ input[type="color"] { width: 3.25rem; height: var(--area-tactil); padding: 2px; 
   box-shadow: var(--sombra-1);
   transition: border-color var(--duracion);
 }
+.tarjeta-planta__arte {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 8.25rem;
+  margin: calc(-1 * var(--espacio-md)) calc(-1 * var(--espacio-md)) 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, #dce8d7, #b9cbb1);
+  border-radius: calc(var(--radio-lg) - 2px) calc(var(--radio-lg) - 2px) 0 0;
+}
+.tarjeta-planta__arte::before { position: absolute; top: -2.5rem; right: 12%; width: 7rem; height: 7rem; border: 1px solid rgb(255 255 255 / .4); border-radius: 50%; box-shadow: 0 0 0 1.15rem rgb(255 255 255 / .1), 0 0 0 2.3rem rgb(255 255 255 / .08); content: ""; }
+.tarjeta-planta__arte svg { position: relative; z-index: 1; width: 9.5rem; height: 7.4rem; overflow: visible; filter: drop-shadow(0 5px 3px rgb(34 62 38 / .12)); transition: transform .24s ease; }
+.tarjeta-planta:hover .tarjeta-planta__arte svg { transform: translateY(-3px) rotate(-2deg); }
+.tarjeta-planta__arte .arte__tallo { fill: #60865b; stroke: #426d4d; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tarjeta-planta__arte .arte__maceta { fill: #b87959; stroke: #8d5f48; stroke-width: 2; stroke-linejoin: round; }
+.tarjeta-planta__arte .arte__base { fill: none; stroke: #8d5f48; stroke-width: 2; stroke-linecap: round; }
+.tarjeta-planta__arte-etiqueta { position: absolute; top: .75rem; left: .85rem; z-index: 2; color: #456449; font-size: .56rem; font-weight: 800; letter-spacing: .13em; }
+.tarjeta-planta__arte-inicial { position: absolute; right: .8rem; bottom: .7rem; z-index: 2; display: grid; place-items: center; width: 2.15rem; height: 2.15rem; color: #49604a; background: rgb(249 247 232 / .72); border: 1px solid rgb(69 100 73 / .18); border-radius: 50%; font-family: Georgia, serif; font-size: .7rem; font-style: italic; }
+.tarjeta-planta__arte--cactus { background: linear-gradient(145deg, #e5e0c3, #c6c79b); }
+.tarjeta-planta__arte--cactus .arte__tallo { fill: #72906a; }
+.tarjeta-planta__arte--suculenta { background: linear-gradient(145deg, #e0e5d4, #c4cfb3); }
+.tarjeta-planta__arte--suculenta .arte__tallo { fill: #819766; }
+.tarjeta-planta__arte--orquidea { background: linear-gradient(145deg, #eee1e4, #d9c5d0); }
+.tarjeta-planta__arte--orquidea .arte__tallo { fill: #8b7890; stroke: #6f5f75; }
+.tarjeta-planta__arte--aromatica { background: linear-gradient(145deg, #e6e5cf, #c6d0a6); }
+.tarjeta-planta__arte--aromatica .arte__tallo { fill: #82934e; stroke: #63763d; }
 .tarjeta-planta:hover { border-color: var(--color-borde); }
 .tarjeta-planta--seleccionada { border-color: var(--color-primario); box-shadow: 0 0 0 2px var(--color-primario); }
 .tarjeta-planta__cabecera { display: flex; align-items: flex-start; gap: var(--espacio-xs); }
@@ -576,3 +602,249 @@ input[type="color"] { width: 3.25rem; height: var(--area-tactil); padding: 2px; 
 .boton--escuchando, .boton--escuchando[aria-disabled="false"] { background: var(--color-error); color: var(--color-superficie); border-color: var(--color-error); }
 .boton--escuchando .icono { animation: latido 1s ease-in-out infinite; }
 @keyframes latido { 50% { opacity: 0.35; } }
+
+/* ---------- Rediseño de portada · observatorio botánico ---------- */
+body:has(.vista--hoy) { color: #F2E8CF; background: #17140F; }
+body:has(.vista--hoy) .cabecera-app { color: #F2E8CF; background: #241F16; border-bottom: 1px solid #4B3E29; }
+body:has(.vista--hoy) .cabecera { background: #241F16; border-bottom-color: #493C29; }
+body:has(.vista--hoy) .marca__nombre, body:has(.vista--hoy) .marca { color: #F4EBD5; }
+body:has(.vista--hoy) .barra-menus__boton, body:has(.vista--hoy) .seleccion-actual { color: #DED2B1; }
+body:has(.vista--hoy) .barra-menus__boton:hover, body:has(.vista--hoy) .barra-menus__boton[aria-expanded="true"] { background: #393020; }
+body:has(.vista--hoy) .barra-herramientas { background: #2B261B; border-bottom-color: #493C29; }
+body:has(.vista--hoy) .barra-herramientas .boton--secundario, body:has(.vista--hoy) .barra-herramientas .boton--fantasma { color: #E9DDC0; background: #332A1D; border-color: #5D4C30; }
+body:has(.vista--hoy) .navegacion { background: #1B1912; }
+body:has(.vista--hoy) .navegacion__enlace { color: #C9BB98; }
+body:has(.vista--hoy) .navegacion__enlace:hover { color: #F4EBD5; background: #3A3020; }
+body:has(.vista--hoy) .navegacion__enlace[aria-current="page"] { color: #F1E7C3; background: #30301F; box-shadow: inset 3px 0 #E5BB50; }
+body:has(.vista--hoy) .principal { background: #17140F; }
+body:has(.vista--hoy) .principal:has(.vista--hoy) { padding: clamp(1rem, 2.4vw, 2.25rem) clamp(1rem, 3.2vw, 3.5rem) 4rem; }
+body:has(.vista--hoy) .vista.vista--hoy { width: 100%; max-width: 100rem; }
+body:has(.vista--hoy) .nav-inferior { color: #E6DABD; background: #241F16; border-top-color: #4B3E29; }
+body:has(.vista--hoy) .nav-inferior .navegacion__enlace { color: #C9BB98; }
+body:has(.vista--hoy) .nav-inferior .navegacion__enlace[aria-current="page"] { color: #F4EBD5; }
+
+.inicio-jardin { --ink: #F4EBD5; --mute: #B7A98C; --line: #4B3E29; --acid: #E5BB50; --moss: #8CA166; max-width: 90rem; margin-inline: auto; }
+.portada-jardin { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(23rem, 40vw, 33rem); overflow: hidden; background: #252016; border: 1px solid #51432D; border-radius: 1.15rem; box-shadow: 0 28px 80px rgb(0 0 0 / .26); }
+.portada-jardin__foto, .portada-jardin__velo { position: absolute; z-index: -1; inset: 0; }
+.portada-jardin__foto { background-image: url('../assets/invernadero-editorial.png'); background-position: center 51%; background-size: cover; transform: scale(1.015); animation: entrada-invernadero 1.2s cubic-bezier(.2,.7,.2,1) both; }
+.portada-jardin__velo { background: linear-gradient(90deg, rgb(5 13 8 / .97) 0%, rgb(6 14 8 / .89) 27%, rgb(8 16 9 / .65) 48%, rgb(7 15 9 / .06) 80%), linear-gradient(0deg, rgb(5 12 7 / .56), transparent 34%); }
+@keyframes entrada-invernadero { from { opacity: .35; transform: scale(1.07); } to { opacity: 1; transform: scale(1.015); } }
+.portada-jardin__contenido { position: relative; z-index: 1; width: min(58%, 46rem); padding: clamp(1.5rem, 4vw, 3.6rem); }
+.portada-jardin__marca { display: flex; align-items: center; gap: .75rem; color: #E2D6B6; font-size: .64rem; font-weight: 800; letter-spacing: .17em; }
+.portada-jardin__marca i { display: inline-block; width: 1.3rem; height: 1px; margin: 0 .45rem .2rem; background: #8B8061; }
+.marca-viva { display: grid; place-items: center; width: 2rem; height: 2rem; color: #E8C758; background: rgb(226 185 71 / .14); border: 1px solid rgb(226 185 71 / .4); border-radius: 50%; }
+.marca-viva .icono { width: 1.1rem; height: 1.1rem; }
+.portada-jardin__ceja { margin-top: clamp(2.2rem, 5vw, 4.1rem); color: #D8C89F; font-size: .73rem; letter-spacing: .08em; }
+.portada-jardin h1 { margin-top: .55rem; color: #F2E9D1; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.2rem, 6.4vw, 6.15rem); font-weight: 400; letter-spacing: -.075em; line-height: .9; }
+.portada-jardin h1 em { color: var(--acid); font-weight: 400; }
+.portada-jardin__texto { max-width: 27rem; margin-top: 1.15rem; color: #D2C7AA; font-size: clamp(.85rem, 1.2vw, 1rem); line-height: 1.65; }
+.portada-jardin__acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.5rem; }
+.boton--cosecha { min-height: 2.9rem; padding-inline: 1.2rem; color: #43351E; background: var(--acid); border-color: var(--acid); border-radius: 999px; box-shadow: 0 8px 26px rgb(226 185 71 / .2); }
+.boton--cosecha:hover { color: #43351E; background: #F0CE69; border-color: #F0CE69; transform: translateY(-2px); }
+.portada-jardin__coleccion { color: #D2C5A3; font-size: .59rem; letter-spacing: .1em; }
+.portada-jardin__coleccion strong { display: inline-block; margin-right: .4rem; color: #F2E9D1; font-family: Georgia, serif; font-size: 1.2rem; font-weight: 400; vertical-align: -.1rem; }
+.portada-jardin__nota { position: absolute; right: 1.35rem; bottom: 1.1rem; display: flex; gap: .8rem; color: #E9DAB2; font-size: .57rem; letter-spacing: .12em; text-shadow: 0 1px 5px #000; }
+.portada-jardin__nota span + span { padding-left: .8rem; border-left: 1px solid rgb(255 255 255 / .4); }
+.portada-jardin__ornamento { position: absolute; top: 50%; right: 1.25rem; display: flex; align-items: center; gap: .55rem; color: rgb(238 241 220 / .72); font-family: Georgia, serif; font-size: .62rem; letter-spacing: .12em; writing-mode: vertical-rl; }
+.portada-jardin__ornamento i { width: 1px; height: 3.2rem; background: rgb(238 241 220 / .55); }
+
+.marcadores-jardin { display: flex; align-items: center; gap: clamp(.8rem, 2.2vw, 2rem); min-height: 5.7rem; margin: 1.15rem 0 2.3rem; padding: .8rem 1.25rem; background: #2B261B; border: 1px solid #4B3E29; border-radius: .85rem; }
+.marcadores-jardin__introduccion { display: flex; align-items: center; gap: .65rem; margin-right: auto; color: #C2B28D; font-size: .64rem; font-weight: 800; letter-spacing: .14em; white-space: nowrap; }
+.marcadores-jardin__punto { width: .45rem; height: .45rem; background: var(--acid); border-radius: 50%; box-shadow: 0 0 0 4px rgb(226 185 71 / .14); }
+.marcador { display: flex; align-items: center; gap: .62rem; }
+.marcador strong { color: var(--acid); font-family: Georgia, serif; font-size: 1.8rem; font-weight: 400; line-height: 1; }
+.marcador span { color: #C1B18F; font-size: .67rem; line-height: 1.3; }
+.marcador--suave strong { color: #EAD9B1; }
+.marcadores-jardin__linea { width: 1px; height: 2.25rem; background: #51432D; }
+.marcadores-jardin__estado { display: inline-flex; align-items: center; gap: .38rem; padding: .5rem .72rem; color: #E7D7AE; background: #36311F; border: 1px solid #5D4C30; border-radius: 999px; font-size: .65rem; white-space: nowrap; }
+.marcadores-jardin__estado .icono { width: .9rem; height: .9rem; color: var(--acid); }
+
+.paneles-jardin { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(18rem, .75fr); align-items: stretch; gap: 1.2rem; }
+.ronda-jardin { min-width: 0; padding: clamp(1.15rem, 2.2vw, 1.8rem); background: #2B261B; border: 1px solid #493C29; border-radius: .95rem; }
+.ronda-jardin__cabecera { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.sobrelinea { color: #B5A781; font-size: .59rem; font-weight: 800; letter-spacing: .15em; }
+.ronda-jardin__cabecera h2 { margin-top: .35rem; color: #F4EBD5; font-family: Georgia, serif; font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 400; letter-spacing: -.04em; }
+.ronda-jardin__cabecera p:last-child { margin-top: .35rem; color: #B6A98D; font-size: .76rem; }
+.conmutador-agenda { display: flex; flex: none; gap: .15rem; padding: .2rem; background: #2C281D; border: 1px solid #51432D; border-radius: 999px; }
+.conmutador-agenda button { min-height: 2rem; padding: .25rem .78rem; color: #C2B28D; background: transparent; border: 0; border-radius: 999px; font: inherit; font-size: .68rem; cursor: pointer; transition: background .2s, color .2s; }
+.conmutador-agenda button[aria-pressed="true"] { color: #43351E; background: var(--acid); font-weight: 800; }
+.ronda-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid #493C29; }
+.ronda-item { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto 4.8rem; align-items: center; gap: .7rem; min-height: 4.2rem; border-bottom: 1px solid #453925; transition: background .18s ease, padding .18s ease; }
+.ronda-item:hover, .ronda-item--activa { padding-inline: .5rem; background: #383022; }
+.ronda-item--activa { border-left: 2px solid #E5BB50; }
+.ronda-item__numero { color: #97865F; font-family: Georgia, serif; font-size: .78rem; }
+.ronda-item__planta { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: .3rem 0; color: inherit; background: transparent; border: 0; text-align: left; cursor: pointer; }
+.ronda-item__nombre { overflow: hidden; max-width: 100%; color: #F1E8CE; font-family: Georgia, serif; font-size: 1.05rem; text-overflow: ellipsis; white-space: nowrap; }
+.ronda-item__especie { overflow: hidden; max-width: 100%; margin-top: .1rem; color: #B2A786; font-size: .65rem; text-overflow: ellipsis; white-space: nowrap; }
+.ronda-item__planta:hover .ronda-item__nombre { color: var(--acid); }
+.ronda-item__estado .insignia { padding: .22rem .5rem; color: #E8C758; background: #40321B; border: 1px solid #786032; font-size: .61rem; white-space: nowrap; }
+.ronda-item--retrasada .ronda-item__estado .insignia { color: #D8996C; background: #3D2519; border-color: #865637; }
+.ronda-item__agua { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; min-height: 2.1rem; color: #E8D696; background: #3D4D2B; border: 1px solid #53673E; border-radius: 999px; font: inherit; font-size: .65rem; font-weight: 700; cursor: pointer; transition: background .16s, color .16s, transform .16s; }
+.ronda-item__agua:hover { color: #43351E; background: var(--acid); border-color: var(--acid); transform: translateY(-1px); }
+.ronda-item__agua .icono { width: .92rem; height: .92rem; }
+.ronda-item__agua[aria-disabled="true"] { color: #BBAE8C; background: #2C281D; border-color: #5D4C30; cursor: default; }
+.ronda-jardin__todas { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; padding: .45rem 0; color: var(--acid); background: none; border: 0; font: inherit; font-size: .72rem; font-weight: 800; cursor: pointer; }
+.ronda-jardin__todas > span { margin-left: auto; color: #B2A786; font-weight: 400; }
+.ronda-jardin__todas .icono { width: 1rem; height: 1rem; }
+.ronda-vacia { display: flex; align-items: center; gap: .8rem; min-height: 8rem; padding: 1rem; color: var(--acid); background: #2D291C; border: 1px dashed #53673E; border-radius: .7rem; }
+.ronda-vacia > .icono { width: 1.6rem; height: 1.6rem; }
+.ronda-vacia strong, .ronda-vacia small { display: block; }
+.ronda-vacia strong { color: #F1E7CE; font-family: Georgia, serif; font-size: 1.1rem; font-weight: 400; }
+.ronda-vacia small { margin-top: .18rem; color: #B5A781; font-size: .72rem; }
+
+.ficha-jardin { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; padding: 1.35rem; color: #2F4A31; background: #EDE2C5; border: 1px solid #BBA97B; border-radius: .95rem; }
+.ficha-jardin::before { position: absolute; top: -5rem; right: -3rem; width: 13rem; height: 13rem; border: 1px solid rgb(57 84 54 / .16); border-radius: 50%; box-shadow: 0 0 0 1.2rem rgb(57 84 54 / .04), 0 0 0 2.4rem rgb(57 84 54 / .035); content: ""; }
+.ficha-jardin__cabecera { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: .5rem; color: #53673E; font-size: .58rem; font-weight: 800; letter-spacing: .12em; }
+.ficha-jardin__numero { color: #8B8061; font-family: Georgia, serif; font-size: .65rem; font-weight: 400; }
+.ficha-jardin__instruccion { margin-top: -.25rem; color: #53673E; font-size: .6rem; font-weight: 700; text-align: center; }
+.ficha-jardin__instruccion span { color: #786E54; font-weight: 400; }
+.ficha-jardin__ilustracion { position: relative; display: grid; place-items: center; height: 9rem; margin-top: .35rem; overflow: visible; touch-action: none; }
+.ficha-jardin__aureola { position: absolute; width: 7.5rem; height: 7.5rem; background: radial-gradient(circle, rgb(231 211 141 / var(--sol-intensidad, .72)) 0 49%, rgb(226 185 71 / .1) 72%, transparent 73%); border: 1px solid rgb(194 169 88 / .7); border-radius: 50%; box-shadow: 0 0 0 1rem rgb(226 185 71 / .1); transition: opacity .25s ease, transform .25s ease; }
+.ficha-jardin__ilustracion:has(.planta--objetivo) .ficha-jardin__aureola { transform: scale(1.11); opacity: 1; }
+.ficha-jardin__hoja { position: relative; width: 3.4rem; height: 3.4rem; color: #42643A; filter: drop-shadow(0 6px 6px rgb(38 64 39 / .18)); transform: rotate(-24deg); }
+.ficha-jardin__categoria { margin-top: .25rem; color: #53673E; font-size: .58rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.ficha-jardin__categoria span { padding-inline: .25rem; color: #B5A781; }
+.ficha-jardin h3 { margin-top: .45rem; color: #2F4A31; font-family: Georgia, serif; font-size: clamp(1.5rem, 2vw, 2rem); font-weight: 400; letter-spacing: -.05em; line-height: 1.02; }
+.ficha-jardin__especie { margin-top: .28rem; color: #53673E; font-size: .73rem; font-style: italic; }
+.ficha-jardin__lecturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: 1.15rem; padding: .85rem 0; border-top: 1px solid #C7B98F; border-bottom: 1px solid #C7B98F; }
+.ficha-jardin__lecturas div { min-width: 0; }
+.ficha-jardin__lecturas span, .ficha-jardin__lecturas strong { display: block; }
+.ficha-jardin__lecturas span { color: #53673E; font-size: .53rem; font-weight: 800; letter-spacing: .08em; }
+.ficha-jardin__lecturas strong { margin-top: .35rem; color: #2d4932; font-family: Georgia, serif; font-size: 1.05rem; font-weight: 400; }
+.ficha-jardin__lecturas strong small { font-family: system-ui, sans-serif; font-size: .62rem; }
+.ficha-jardin__luz { margin-top: .8rem; padding: .65rem .7rem .45rem; background: #E6DABD; border: 1px solid #CBBE98; border-radius: .55rem; }
+.ficha-jardin__luz label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: #3F5534; font-size: .66rem; font-weight: 800; }
+.ficha-jardin__luz output { color: #70531F; font-size: .59rem; font-weight: 700; }
+.ficha-jardin__luz input { width: 100%; margin: .35rem 0 0; accent-color: #8B641B; cursor: ew-resize; }
+.ficha-jardin__luz-extremos { display: flex; justify-content: space-between; color: #786E54; font-size: .48rem; font-weight: 800; letter-spacing: .07em; }
+.ficha-jardin__luz > p { margin-top: .28rem; color: #526040; font-size: .59rem; }
+.planta--objetivo { filter: drop-shadow(0 0 10px rgb(226 185 71 / .8)); transform: translateY(-4px) scale(1.05); transition: transform .18s ease, filter .18s ease; }
+.regadera--arrastrando { z-index: 20; opacity: 1; background: #C4894E; }
+.regadera--sobre-planta { outline: 3px solid rgb(226 185 71 / .68); outline-offset: 3px; }
+.ficha-jardin__acciones { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: auto; padding-top: .8rem; }
+.ficha-jardin__acciones > a { color: #45613B; font-size: .67rem; font-weight: 800; text-decoration: none; }
+.ficha-jardin__acciones > a:hover { text-decoration: underline; }
+.ficha-jardin__estado .insignia { color: #45613B; background: #D9D7AA; border-color: #92945E; font-size: .58rem; }
+.ficha-jardin--vacia { justify-content: center; min-height: 20rem; color: #675E40; }
+.ficha-jardin--vacia p { max-width: 15rem; margin-top: 1rem; font-family: Georgia, serif; font-size: 1.6rem; line-height: 1.15; }
+
+.semana-jardin { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid #453925; }
+.semana-jardin__dia { position: relative; display: flex; flex-direction: column; min-height: 4.4rem; overflow: hidden; padding: .55rem .65rem .75rem; color: inherit; background: #2B261B; border: 1px solid #493C29; border-radius: .55rem; font: inherit; text-align: left; cursor: pointer; transition: background .16s ease, border-color .16s ease, transform .16s ease; }
+.semana-jardin__dia:hover { background: #383022; border-color: #786032; transform: translateY(-2px); }
+.semana-jardin__dia > span { color: #B5A781; font-size: .53rem; font-weight: 800; letter-spacing: .1em; }
+.semana-jardin__dia > strong { margin-top: .3rem; color: #EAD9A7; font-family: Georgia, serif; font-size: 1.05rem; font-weight: 400; }
+.semana-jardin__dia > small { overflow: hidden; margin-top: .2rem; color: #B2A786; font-size: .57rem; text-overflow: ellipsis; white-space: nowrap; }
+.semana-jardin__dia > i { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--moss) var(--ocupacion), transparent var(--ocupacion)); }
+.semana-jardin__dia--hoy { background: #36311F; border-color: #64723F; }
+.semana-jardin__dia--seleccionado { background: #453922; border-color: #E5BB50; box-shadow: inset 0 0 0 1px #E5BB50, 0 5px 16px rgb(226 185 71 / .12); }
+.semana-jardin__dia--hoy > span { color: var(--acid); }
+
+.inicio-jardin .estado-vacio { margin-top: 1rem; color: #F4EBD5; background: #2B261B; border-color: #5D4C30; }
+.inicio-jardin .estado-vacio p { color: #BBAE8C; }
+.inicio-jardin :focus-visible { outline-color: #F1D47B; box-shadow: 0 0 0 2px #211C14; }
+
+@media (max-width: 74rem) {
+  .portada-jardin { min-height: 28rem; }
+  .paneles-jardin { grid-template-columns: minmax(0, 1.25fr) minmax(17rem, .8fr); }
+  .marcadores-jardin { gap: 1rem; }
+}
+@media (max-width: 58rem) {
+  .portada-jardin { min-height: 27rem; }
+  .portada-jardin__contenido { width: 70%; }
+  .paneles-jardin { grid-template-columns: 1fr; }
+  .ficha-jardin { display: grid; grid-template-columns: 1fr 1.3fr; column-gap: 1rem; }
+  .ficha-jardin__cabecera, .ficha-jardin__ilustracion, .ficha-jardin__instruccion, .ficha-jardin__vitales, .ficha-jardin__categoria, .ficha-jardin h3, .ficha-jardin__especie, .ficha-jardin__lecturas, .ficha-jardin__luz, .ficha-jardin__acciones { grid-column: 1 / -1; }
+}
+@media (max-width: 42rem) {
+  body:has(.vista--hoy) .principal:has(.vista--hoy) { padding: .75rem .7rem calc(var(--alto-nav-inferior) + 1rem); }
+  .portada-jardin { min-height: 33rem; align-items: flex-start; border-radius: .8rem; }
+  .portada-jardin__foto { background-position: 64% center; }
+  .portada-jardin__velo { background: linear-gradient(180deg, rgb(5 13 8 / .97) 0%, rgb(6 14 8 / .84) 41%, rgb(7 15 9 / .16) 82%), linear-gradient(0deg, rgb(5 12 7 / .45), transparent 35%); }
+  .portada-jardin__contenido { width: 100%; padding: 1.3rem 1.15rem; }
+  .portada-jardin__marca { font-size: .52rem; letter-spacing: .12em; }
+  .portada-jardin__marca i { width: .8rem; margin-inline: .2rem; }
+  .portada-jardin__ceja { margin-top: 2.4rem; font-size: .67rem; }
+  .portada-jardin h1 { font-size: clamp(3.55rem, 15vw, 5rem); }
+  .portada-jardin__texto { max-width: 18rem; font-size: .82rem; }
+  .portada-jardin__acciones { align-items: flex-start; flex-direction: column; gap: .85rem; }
+  .portada-jardin__nota { right: .8rem; bottom: .7rem; font-size: .5rem; }
+  .portada-jardin__ornamento { right: .55rem; font-size: .5rem; }
+  .marcadores-jardin { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem .35rem; margin: .7rem 0 1.3rem; padding: .85rem; }
+  .marcadores-jardin__introduccion { grid-column: 1 / -1; margin: 0; }
+  .marcadores-jardin__linea { display: none; }
+  .marcador { gap: .35rem; }
+  .marcador strong { font-size: 1.5rem; }
+  .marcador span { font-size: .59rem; }
+  .marcadores-jardin__estado { grid-column: 1 / -1; justify-self: start; }
+  .ronda-jardin { padding: .9rem; }
+  .ronda-jardin__cabecera { align-items: flex-start; flex-direction: column; }
+  .ronda-item { grid-template-columns: 1.35rem minmax(0, 1fr) 4.25rem; gap: .45rem; min-height: 4.4rem; }
+  .ronda-item__estado { grid-column: 2; grid-row: 2; margin-top: -.5rem; }
+  .ronda-item__agua { grid-column: 3; grid-row: 1 / span 2; }
+  .ronda-item__nombre { font-size: .97rem; }
+  .ronda-item__estado .insignia { font-size: .55rem; }
+  .ficha-jardin { padding: 1rem; }
+  .semana-jardin { grid-template-columns: repeat(7, minmax(3.7rem, 1fr)); overflow-x: auto; padding-bottom: .35rem; }
+  .semana-jardin__dia { padding-inline: .45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portada-jardin__foto { animation: none; }
+}
+
+/* Interacción de riego: la acción del usuario se ve sobre la planta seleccionada. */
+.ficha-jardin__ilustracion { overflow: visible; }
+.ficha-jardin__planta { position: relative; z-index: 1; width: 8rem; height: 9.5rem; overflow: visible; object-fit: contain; filter: drop-shadow(0 7px 5px rgb(68 72 39 / .2)); transform-origin: 50% 100%; transition: filter .2s ease, transform .35s ease; }
+.ficha-jardin__planta--vector { width: 10rem; height: auto; }
+.ficha-jardin--sedienta .ficha-jardin__planta { filter: saturate(.68) brightness(.88) drop-shadow(0 7px 5px rgb(68 72 39 / .2)); }
+.ficha-jardin--poca-luz .ficha-jardin__aureola { opacity: .43; }
+.ficha-jardin--mucho-sol .ficha-jardin__aureola { background: radial-gradient(circle, rgb(220 153 48 / .64) 0 49%, rgb(226 185 71 / .11) 72%, transparent 73%); }
+.planta__tallo { fill: #718848; stroke: #536d39; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.planta__suelo { fill: none; stroke: #76563B; stroke-width: 5; stroke-linecap: round; }
+.planta__maceta { fill: #A96C43; stroke: #82502F; stroke-width: 2; stroke-linejoin: round; }
+.planta__borde { fill: none; stroke: #70452D; stroke-width: 4; stroke-linecap: round; }
+.ficha-jardin__regadera { position: absolute; z-index: 3; top: 1.45rem; right: 2.15rem; width: 2.45rem; height: 1.28rem; padding: 0; background: #A66A42; border: 2px solid #774C30; border-radius: .34rem .45rem .45rem .34rem; opacity: .94; box-shadow: 0 3px 6px rgb(61 41 25 / .2); cursor: grab; touch-action: none; transform: rotate(-8deg); transform-origin: 10% 70%; transition: box-shadow .15s, background .15s; }
+.ficha-jardin__regadera:hover { background: #B8794D; box-shadow: 0 5px 12px rgb(61 41 25 / .28); }
+.ficha-jardin__regadera:active, .ficha-jardin__regadera.regadera--sobre-planta { cursor: grabbing; box-shadow: 0 8px 18px rgb(61 41 25 / .28); }
+.ficha-jardin__regadera::before { position: absolute; top: .22rem; right: calc(100% - .05rem); width: .9rem; height: .58rem; background: #A66A42; border-top: 2px solid #774C30; border-left: 2px solid #774C30; border-radius: 80% 0 0; content: ""; transform: skewY(-20deg); }
+.ficha-jardin__regadera::after { position: absolute; top: .18rem; right: -.43rem; width: .38rem; height: .36rem; background: #A66A42; border: 1px solid #774C30; border-radius: 50%; content: ""; }
+.ficha-jardin__regadera span { position: absolute; top: -.68rem; right: .28rem; width: .9rem; height: .9rem; border: 2px solid #774C30; border-bottom: 0; border-radius: .7rem .7rem 0 0; }
+.ficha-jardin__chorro { position: absolute; z-index: 2; top: 2.38rem; right: 2.88rem; width: 3.2rem; height: 2.8rem; opacity: 0; transform: rotate(28deg); }
+.ficha-jardin__chorro i { position: absolute; top: 0; left: 0; width: .42rem; height: .56rem; background: #D0A538; border-radius: 60% 40% 60% 60%; opacity: 0; transform: rotate(35deg); }
+.ficha-jardin__chorro i:nth-child(2) { left: 1rem; top: .25rem; }
+.ficha-jardin__chorro i:nth-child(3) { left: 1.85rem; top: -.08rem; }
+.ficha-jardin__riego-flash { position: absolute; z-index: 4; right: .65rem; bottom: .1rem; padding: .25rem .55rem; color: #4E5B2C; background: #F4D77A; border: 1px solid #D2AE4F; border-radius: 999px; font-size: .5rem; font-weight: 900; letter-spacing: .1em; opacity: 0; transform: translateY(4px); transition: opacity .16s, transform .16s; }
+.ficha-jardin--regando .ficha-jardin__regadera { opacity: 1; animation: inclinar-regadera .65s ease-in-out 2 alternate both; }
+.ficha-jardin--regando .ficha-jardin__chorro { opacity: 1; }
+.ficha-jardin--regando .ficha-jardin__chorro i { animation: caer-gota .68s ease-in 3 both; }
+.ficha-jardin--regando .ficha-jardin__chorro i:nth-child(2) { animation-delay: .18s; }
+.ficha-jardin--regando .ficha-jardin__chorro i:nth-child(3) { animation-delay: .35s; }
+.ficha-jardin--regando .ficha-jardin__planta { animation: planta-recibe-agua 1.15s ease-in-out .2s both; }
+.ficha-jardin--regando .ficha-jardin__riego-flash { opacity: 1; transform: translateY(0); }
+.ficha-jardin__regar { display: inline-flex; flex: 1 1 100%; align-items: center; justify-content: center; gap: .38rem; min-height: 2.3rem; padding: .35rem .85rem; color: #fff9e6; background: #44613B; border: 1px solid #385330; border-radius: 999px; font: inherit; font-size: .65rem; font-weight: 800; cursor: pointer; transition: background .16s, transform .16s; }
+.ficha-jardin__regar:hover { color: #352814; background: #E5BB50; border-color: #D2A638; transform: translateY(-1px); }
+.ficha-jardin__regar .icono { width: .95rem; height: .95rem; }
+.ficha-jardin__regar[aria-disabled="true"] { color: #435238; background: #CFD5B3; border-color: #9BA472; cursor: default; }
+@keyframes inclinar-regadera { to { transform: rotate(27deg) translate(-2px, 2px); } }
+@keyframes caer-gota { 0% { opacity: 0; transform: translate(0, 0) scale(.8) rotate(35deg); } 25% { opacity: 1; } 90% { opacity: .85; } 100% { opacity: 0; transform: translate(-1.2rem, 2.15rem) scale(.7) rotate(35deg); } }
+@keyframes planta-recibe-agua { 35% { transform: rotate(-2deg); } 70% { transform: rotate(1.5deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .ficha-jardin--regando .ficha-jardin__regadera,
+  .ficha-jardin--regando .ficha-jardin__chorro i,
+  .ficha-jardin--regando .ficha-jardin__planta { animation-duration: .01ms !important; }
+}
+.ficha-jardin__instruccion { margin-top: -.25rem; color: #53673E; font-size: .6rem; font-weight: 700; text-align: center; }
+.ficha-jardin__instruccion span { color: #786E54; font-weight: 400; }
+.ficha-jardin__vitales { display: grid; grid-template-columns: 2.65rem minmax(0, 1fr) auto; align-items: center; gap: .55rem; margin-top: .35rem; padding: .55rem .65rem; background: rgb(230 218 189 / .75); border: 1px solid #CBBE98; border-radius: .65rem; }
+.medidor-hidratacion { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; background: conic-gradient(#54713B var(--nivel-hidratacion), #C8B98F 0); border-radius: 50%; }
+.medidor-hidratacion::before { grid-area: 1 / 1; width: 1.9rem; height: 1.9rem; background: #EDE2C5; border-radius: 50%; content: ""; }
+.medidor-hidratacion strong { z-index: 1; grid-area: 1 / 1; color: #3F5534; font-family: Georgia, serif; font-size: .75rem; font-weight: 400; }
+.medidor-hidratacion small { font-family: system-ui, sans-serif; font-size: .48rem; }
+.ficha-jardin--sedienta .medidor-hidratacion { background: conic-gradient(#A7673C var(--nivel-hidratacion), #C8B98F 0); }
+.ficha-jardin__vital-texto > span, .ficha-jardin__vital-texto > strong, .ficha-jardin__vital-texto > small { display: block; }
+.ficha-jardin__vital-texto > span { color: #786E54; font-size: .47rem; font-weight: 900; letter-spacing: .08em; }
+.ficha-jardin__vital-texto > strong { margin-top: .1rem; color: #3F5534; font-family: Georgia, serif; font-size: .85rem; font-weight: 400; }
+.ficha-jardin--sedienta .ficha-jardin__vital-texto > strong { color: #8A4F32; }
+.ficha-jardin__vital-texto > small { color: #786E54; font-size: .49rem; }
+.ficha-jardin__giro { display: flex; gap: .25rem; }
+.ficha-jardin__giro button { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; color: #4F673C; background: #F1E7CE; border: 1px solid #B9AD84; border-radius: 50%; font-size: 1rem; cursor: pointer; }
+.ficha-jardin__giro button:hover { color: #342815; background: #E5BB50; border-color: #D2A638; }

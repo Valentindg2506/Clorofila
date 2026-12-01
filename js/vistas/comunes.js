@@ -42,9 +42,18 @@ export function medidorLuz(valor) {
 export function tarjetaPlanta(p, { hoy, seleccionada }) {
   const u = ubicacion(p.ubicacion);
   const cuidados = CUIDADOS.filter((c) => p.cuidados?.includes(c.valor));
+  const familiaVisual = p.categoria === 'Cactus' ? 'cactus'
+    : ['Suculenta', 'Bonsái'].includes(p.categoria) ? 'suculenta'
+      : p.categoria === 'Orquídea' ? 'orquidea'
+        : p.categoria === 'Aromática' ? 'aromatica' : 'hoja';
   return html`
     <li class="rejilla__celda">
       <article class="tarjeta-planta${seleccionada ? ' tarjeta-planta--seleccionada' : ''}" data-planta="${p.id}" aria-labelledby="nombre-${p.id}">
+        <div class="tarjeta-planta__arte tarjeta-planta__arte--${familiaVisual}" aria-hidden="true">
+          <span class="tarjeta-planta__arte-etiqueta">HERBARIO DOMÉSTICO</span>
+          <svg viewBox="0 0 180 140" focusable="false"><path class="arte__tallo" d="M91 111c0-25-3-50-1-82m0 53c-23-8-35-20-37-38 23 2 36 13 37 38Zm-1-17c15-4 25-16 26-34-18 5-27 17-26 34Zm2 37c22-11 38-12 52-4-12 16-30 20-52 4Zm-1-14c-19-3-31-13-34-29 19 1 31 10 34 29Z"/><path class="arte__maceta" d="M65 107h52l-7 26H73z"/><path class="arte__base" d="M59 134h64"/></svg>
+          <span class="tarjeta-planta__arte-inicial">${p.categoria === 'Orquídea' ? 'Ph.' : p.categoria === 'Cactus' ? 'Ca.' : p.categoria === 'Aromática' ? 'Ar.' : 'Pl.'}</span>
+        </div>
         <header class="tarjeta-planta__cabecera">
           <h2 class="tarjeta-planta__titulo">
             <button type="button" class="tarjeta-planta__nombre" id="nombre-${p.id}" aria-pressed="${String(seleccionada)}" data-seleccionar="${p.id}" data-foco="sel-${p.id}">

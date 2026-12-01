@@ -4,32 +4,39 @@
 
 :root {
   /* Color · neutros */
-  --color-fondo: #F4F7F3;
-  --color-superficie: #FFFFFF;
-  --color-superficie-alt: #E9EFE8;
-  --color-texto: #17211B;
-  --color-texto-suave: #47544B;
-  --color-borde: #6E7C72;
+  --color-fondo: #F2EADC;
+  --color-superficie: #FFFDF5;
+  --color-superficie-alt: #E7DFC9;
+  --color-texto: #2C2B22;
+  --color-texto-suave: #514F41;
+  --color-borde: #786E54;
   /* Color · principal */
-  --color-primario: #1B6B3A;
-  --color-primario-hover: #145530;
+  --color-primario: #3B5D3B;
+  --color-primario-hover: #2D4B30;
   --color-sobre-primario: #FFFFFF;
-  --color-primario-suave: #DCEFE2;
+  --color-primario-suave: #E1E9D4;
   /* Color · semánticos */
-  --color-exito: #1A6B34;
-  --color-exito-fondo: #E3F4E8;
-  --color-aviso: #7A4F00;
-  --color-aviso-fondo: #FFF1CC;
-  --color-error: #B0221A;
-  --color-error-fondo: #FCE9E7;
-  --color-info: #0B57A4;
-  --color-info-fondo: #E5F0FB;
+  --color-exito: #2F663D;
+  --color-exito-fondo: #E5EFDC;
+  --color-aviso: #704C08;
+  --color-aviso-fondo: #FFF1C2;
+  --color-error: #A22B21;
+  --color-error-fondo: #FCE8E2;
+  --color-info: #275579;
+  --color-info-fondo: #E3EFF5;
   /* Color · foco de dos tonos y deshabilitado */
-  --color-foco-interior: #FFFFFF;
-  --color-foco-exterior: #111111;
-  --color-deshabilitado-fondo: #E3E6EA;
-  --color-deshabilitado-texto: #5A5F66;
-  --color-deshabilitado-borde: #C9CED8;
+  --color-foco-interior: #FFFDF5;
+  --color-foco-exterior: #29261B;
+  --color-deshabilitado-fondo: #EAE5DA;
+  --color-deshabilitado-texto: #5B574A;
+  --color-deshabilitado-borde: #928872;
+
+  /* Identidad botánica compartida por los componentes */
+  --tono-tierra: #76563B;
+  --tono-hoja: #3B5D3B;
+  --tono-hoja-clara: #8DAD6A;
+  --tono-sol: #E2B947;
+  --tono-arena: #F2EADC;
 
   /* Tipografía */
   --fuente: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

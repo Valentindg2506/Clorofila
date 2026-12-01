@@ -15,7 +15,7 @@ import { interruptor, enlazarInterruptores } from '../interfaz/preferenciasDialo
 import { cabeceraVista } from './comunes.js';
 
 let raiz = null;
-let editor = { base: 'claro', primario: '#1B6B3A', fondo: '#F4F7F3', texto: '#17211B' };
+let editor = { base: 'claro', primario: '#3B5D3B', fondo: '#F2EADC', texto: '#2C2B22' };
 
 const porcentaje = (v) => (v === null ? '—' : `${Math.round(v * 100)} %`);
 const segundos = (ms) => (ms === null ? '—' : `${(ms / 1000).toLocaleString('es-ES', { maximumFractionDigits: 1 })} s`);
@@ -210,7 +210,7 @@ function enlazar() {
       aplicarTema();
     }
     if (e.target.closest('[data-actual]')) {
-      editor = { base: 'claro', primario: '#1B6B3A', fondo: '#F4F7F3', texto: '#17211B' };
+      editor = { base: 'claro', primario: '#3B5D3B', fondo: '#F2EADC', texto: '#2C2B22' };
       sincronizarEditor();
       anunciar('Editor restablecido con los colores del tema claro.');
     }
