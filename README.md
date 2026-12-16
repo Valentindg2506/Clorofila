@@ -31,8 +31,10 @@ Son 36 pruebas unitarias (`node --test`, sin dependencias) de la lógica pura: c
 | Pantalla | Para qué sirve |
 |---|---|
 | **Hoy** | Portada editorial de invernadero, ronda de cuidados y ficha botánica viva. Arrastra la regadera sobre la planta o pulsa el botón accesible; la estimación de hidratación se calcula con el último riego y su frecuencia. Gira el ejemplar, simula la luz del rincón y pulsa un día de la agenda para ver sus cuidados. |
-| **Mis plantas** | Herbario visual en tarjetas ilustradas, con buscador y filtros. Se selecciona una planta para actuar sobre ella; tiene menú contextual. |
-| **Nueva planta / Editar** | Formulario por secciones con validación en tiempo real y protección de cambios sin guardar. |
+| **Mis plantas** | Herbario visual en tarjetas ilustradas, con buscador y filtros. Desde cada tarjeta se abre la ficha de consulta, se riega o se editan los datos. |
+| **Mapa del hogar** | Plano visual por ambientes. Arrastra una planta o usa su selector para cambiarla entre interior, terraza y jardín; el traslado se puede deshacer. |
+| **Ficha de planta** | Consulta independiente del formulario: reúne datos, condiciones, cuidados extra, notas e historial reciente. Incluye acceso a editar y un botón para registrar el riego. |
+| **Nueva planta / Editar** | Formulario por secciones con validación en tiempo real y protección de cambios sin guardar. La ficha de consulta y el formulario tienen rutas y tareas separadas. |
 | **Diario** | Tabla con cada riego, abonado y alta, filtrable por planta y por actividad. |
 | **Informe** | Métricas de usabilidad, cuestionario de satisfacción, auditoría de contraste y editor de temas. |
 | **Guía de estilos** | El mockup de alta fidelidad dentro de la propia app: tokens, tipografía, iconos y estados de cada control. |
@@ -106,7 +108,7 @@ Los criterios WCAG 2.2 concretos que se verifican:
 - **Métricas ligadas a tareas** (`js/logica/metricas.js`). Para dar de alta, editar, eliminar y regar se registran la tasa de éxito, el tiempo medio y los errores por intento. Con esos datos el Informe escribe una interpretación automática, por ejemplo «Tasa baja: revisar la navegación o los mensajes». Las métricas se pueden exportar en JSON.
 - **Cuestionario breve de satisfacción**: 3 preguntas en escala de 1 a 5, con media por pregunta.
 - **Validación de contraste por código**: el equivalente web del `ContrastUtils` de la unidad. `validarTema()` lanza un `ErrorContraste` si algún par no llega a 4,5:1 (texto) o 3:1 (no texto). Se puede probar en *Informe › Editor de temas › Probar el tema «Pastel»*, que se rechaza con la lista de sus 8 fallos.
-- **Auditoría automática con axe-core 4.10** sobre las 6 vistas en los 3 temas (18 combinaciones), con el panel de voz abierto y las reglas `wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa` y `best-practice`: **0 infracciones**. Cada tema se audita cargando la página desde cero: si se cambia el tema y se audita en el mismo momento, axe mide colores a mitad de la transición. La auditoría encontró cuatro problemas que se corrigieron:
+- **Auditoría automática con axe-core 4.10** sobre las 6 vistas principales en los 3 temas (18 combinaciones; no incluye las nuevas vistas Mapa ni Ficha), con el panel de voz abierto y las reglas `wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa` y `best-practice`: **0 infracciones**. Cada tema se audita cargando la página desde cero: si se cambia el tema y se audita en el mismo momento, axe mide colores a mitad de la transición. La auditoría encontró cuatro problemas que se corrigieron:
   1. La barra de herramientas estaba fuera de una región (*landmark*).
   2. Dos regiones de la guía de estilos tenían el mismo nombre.
   3. `aria-checked` y `aria-pressed` quedaban vacíos cuando valían `false`.
@@ -213,7 +215,7 @@ js/
     datos.js              modelo, fechas, filtros y datos de ejemplo
   nucleo/               estado de la app, preferencias, enrutador, plantillas seguras e iconos
   interfaz/             acciones, menús, barra de herramientas, atajos, diálogos, ayuda y voz (voz.js)
-  vistas/               Hoy, Mis plantas, Formulario, Diario, Informe y Guía de estilos
+  vistas/               Hoy, Mis plantas, Mapa, Ficha botánica, Formulario, Diario, Informe y Guía de estilos
 docs/wireframes.html    wireframes de baja fidelidad
 tests/                  pruebas unitarias
 ```

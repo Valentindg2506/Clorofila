@@ -99,7 +99,7 @@ export const vistaPlantas = {
     const peticion = consumirPeticionBusqueda();
     if (typeof peticion === 'string') filtros = { ...FILTROS_VACIOS, orden: filtros.orden, texto: peticion };
     pintar(raiz, html`
-      ${cabeceraVista({ titulo: 'Mis plantas', acciones: html`<a class="boton boton--primario" href="#/plantas/nueva">${icono('mas')}<span>Nueva planta</span></a>` })}
+      ${cabeceraVista({ titulo: 'Mis plantas', acciones: html`<a class="boton boton--secundario" href="#/mapa">${icono('casa')}<span>Mapa del hogar</span></a><a class="boton boton--primario" href="#/plantas/nueva">${icono('mas')}<span>Nueva planta</span></a>` })}
       ${barraFiltros()}
       <p class="recuento" data-recuento></p>
       <div data-listado></div>`);

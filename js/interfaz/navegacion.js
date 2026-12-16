@@ -9,7 +9,8 @@ import { rutaActual } from '../nucleo/enrutador.js';
 
 const SECCIONES = [
   { id: 'hoy', href: '#/hoy', etiqueta: 'Hoy', icono: 'calendario', rutas: ['hoy'] },
-  { id: 'plantas', href: '#/plantas', etiqueta: 'Mis plantas', icono: 'hoja', rutas: ['plantas', 'formulario'] },
+  { id: 'plantas', href: '#/plantas', etiqueta: 'Mis plantas', icono: 'hoja', rutas: ['plantas', 'formulario', 'ficha'] },
+  { id: 'mapa', href: '#/mapa', etiqueta: 'Mapa', icono: 'casa', rutas: ['mapa'] },
   { id: 'diario', href: '#/diario', etiqueta: 'Diario', icono: 'libro', rutas: ['diario'] },
   { id: 'informe', href: '#/informe', etiqueta: 'Informe', icono: 'grafico', rutas: ['informe', 'estilos'] },
 ];

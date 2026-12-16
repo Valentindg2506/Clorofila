@@ -194,6 +194,9 @@ body { display: flex; flex-direction: column; min-height: 100dvh; }
 }
 
 @media (max-width: 34rem) {
+  .nav-inferior li { min-width: 0; }
+  .nav-inferior .navegacion__enlace { min-width: 0; }
+  .nav-inferior .navegacion__texto { font-size: .64rem; letter-spacing: -.025em; white-space: nowrap; }
   .barra-herramientas__grupo .boton > span:not(.solo-lector) { font-size: var(--texto-sm); }
   .barra-herramientas__grupo .boton { padding-inline: 0.6rem; }
   .cabecera-vista__titulo { font-size: var(--texto-subtitulo); }

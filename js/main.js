@@ -15,6 +15,8 @@ import { avisar } from './interfaz/dialogos.js';
 import { vistaHoy } from './vistas/hoy.js';
 import { vistaPlantas } from './vistas/plantas.js';
 import { vistaFormulario } from './vistas/formulario.js';
+import { vistaFicha } from './vistas/ficha.js';
+import { vistaMapa } from './vistas/mapa.js';
 import { vistaDiario } from './vistas/diario.js';
 import { vistaInforme } from './vistas/informe.js';
 import { vistaEstilos } from './vistas/estilos.js';
@@ -46,7 +48,9 @@ alCambiarRuta(refrescarEstructura);
 iniciarEnrutador($('principal'), [
   { id: 'hoy', patron: /^#\/hoy$/, vista: vistaHoy },
   { id: 'plantas', patron: /^#\/plantas$/, vista: vistaPlantas },
+  { id: 'mapa', patron: /^#\/mapa$/, vista: vistaMapa },
   { id: 'formulario', patron: /^#\/plantas\/nueva$/, vista: vistaFormulario },
+  { id: 'ficha', patron: /^#\/plantas\/([\w-]+)$/, vista: vistaFicha, parametros: (m) => ({ id: m[1] }) },
   { id: 'formulario', patron: /^#\/plantas\/([\w-]+)\/editar$/, vista: vistaFormulario, parametros: (m) => ({ id: m[1] }) },
   { id: 'diario', patron: /^#\/diario$/, vista: vistaDiario },
   { id: 'informe', patron: /^#\/informe$/, vista: vistaInforme },

@@ -74,6 +74,9 @@ export function tarjetaPlanta(p, { hoy, seleccionada }) {
         </dl>
         ${cuidados.length ? html`<ul class="etiquetas" aria-label="Otros cuidados">${cuidados.map((c) => html`<li class="chip">${icono(c.icono)} ${c.corta}</li>`)}</ul>` : ''}
         <footer class="tarjeta-planta__acciones">
+          <a class="boton boton--secundario boton--pequeno" href="#/plantas/${p.id}" data-foco="ficha-${p.id}">
+            ${icono('buscar')}<span>Ficha<span class="solo-lector"> de «${p.nombre}»</span></span>
+          </a>
           <button type="button" class="boton boton--primario boton--pequeno" data-regar="${p.id}" data-foco="regar-${p.id}"
             ${p.ultimoRiego === hoy ? html`aria-disabled="true" aria-describedby="regada-${p.id}"` : ''}>
             ${icono('gota')}<span>Regar<span class="solo-lector"> «${p.nombre}»</span></span>
